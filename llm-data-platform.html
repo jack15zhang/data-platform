@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 数据平台 · 预训练 / SFT / RL</title>
+<style>
+  :root { --bg:#0b1020; --card:#141a30; --line:#26304d; --text:#e8ecf8; --muted:#93a0c0;
+           --acc:#4f8cff; --acc2:#22d3ee; --ok:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.6; }
+  header { background:linear-gradient(135deg,#12203f,#1b2b52 45%,#0f2a3f);
+           border-bottom:1px solid var(--line); padding:26px 28px 22px; }
+  header .inner { max-width:1680px; margin:auto; display:flex; justify-content:space-between;
+                  align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:26px; margin:0 0 6px; background:linear-gradient(90deg,#e8ecf8 20%,var(--acc2));
+       -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { color:var(--muted); font-size:14px; }
+  .lang { background:#1a2440; color:var(--acc2); border:1px solid var(--line); border-radius:20px;
+          padding:6px 14px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 18px; }
+  .kpi { flex:1; min-width:150px; background:var(--card); border:1px solid var(--line);
+         border-radius:12px; padding:13px 16px; }
+  .kpi .v { font-size:21px; font-weight:800; background:linear-gradient(90deg,var(--acc),var(--acc2));
+            -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .kpi .l { color:var(--muted); font-size:12.5px; margin-top:3px; }
+  .layout { max-width:1680px; margin:22px auto 60px; padding:0 28px;
+            display:grid; grid-template-columns:250px minmax(0,1fr); gap:22px; align-items:start; }
+  .side { position:sticky; top:18px; padding:4px 0; }
+  .side h4 { margin:0 0 8px; font-size:12px; color:var(--muted); letter-spacing:.08em; }
+  .nav { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+         text-decoration:none; color:var(--text); padding:12px 12px; border-radius:8px;
+         border-left:2px solid transparent; }
+  .nav b { font-size:17px; font-weight:600; letter-spacing:.5px; }
+  .nav-meta { color:var(--muted); font-size:12px; }
+  .nav:hover { background:#141a30; }
+  .nav.active { background:#141a30; border-left-color:var(--acc); }
+  .nav.active b { color:var(--acc2); }
+  .side-foot { margin-top:14px; padding-top:10px; border-top:1px solid var(--line);
+               display:flex; flex-direction:column; gap:6px; }
+  .side-foot a { color:var(--muted); text-decoration:none; font-size:12.5px; padding:3px 10px; border-radius:8px; }
+  .side-foot a:hover { color:var(--acc2); }
+  .sec { margin-bottom:34px; }
+  .sec-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+              border-left:4px solid var(--acc); padding-left:11px; }
+  .sec-head h2 { margin:0; font-size:20px; }
+  .sec-kpi { text-align:right; }
+  .sec-kpi b { display:block; color:var(--ok); font-size:18px; }
+  .sec-kpi span { color:var(--muted); font-size:12.5px; }
+  .sec-desc { color:var(--muted); font-size:13.5px; margin:8px 0 14px; }
+  .empty { border:1px dashed var(--line); border-radius:12px; padding:22px;
+           color:var(--muted); font-size:13.5px; background:#121830; }
+  .netwrap { background:radial-gradient(1200px 240px at 50% 30%, rgba(79,140,255,.10), transparent 70%);
+              border:1px solid var(--line); border-radius:14px; padding:10px 8px 4px; margin:0 0 20px;
+              overflow-x:auto; }
+  .net { display:block; width:100%; min-width:760px; height:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+  .cat-card { display:flex; gap:14px; background:var(--card); border:1px solid var(--line);
+              border-radius:14px; padding:16px; }
+  .cat-card:hover { border-color:var(--acc); }
+  .cat-no { font-size:23px; font-weight:800; color:var(--acc); min-width:32px; }
+  .cat-body h3 { margin:0 0 6px; font-size:15px; }
+  .cat-meta { display:flex; gap:10px; align-items:baseline; }
+  .cat-size { color:var(--ok); font-size:14px; font-weight:700; }
+  .cat-cnt { color:var(--muted); font-size:12px; }
+  .cat-body p { margin:7px 0 0; color:var(--muted); font-size:12.5px; }
+  footer { max-width:1680px; margin:0 auto; padding:0 28px 40px; color:var(--muted);
+           font-size:12.5px; border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } .side { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div>
+      <h1>AI 数据平台 · 预训练 / SFT / RL</h1>
+      <div class="tag">多源采集 · 完整性校验 · 统一计量 · 按阶段投递</div>
+    </div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">🌐 EN</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <a class="nav active" data-sec="pretrain" href="#pretrain"><b>预训练数据</b></a><a class="nav" data-sec="sft" href="#sft"><b>SFT数据</b></a><a class="nav" data-sec="rl" href="#rl"><b>RL数据</b></a>
+    <div class="side-foot">
+      <a href="cyberllmdata_progress.html">→ 采集进展看板</a>
+      <a href="sources-index.html">→ 数据源索引</a>
+    </div>
+  </aside>
+  <main>
+  <div class="kpis">
+    <div class="kpi"><div class="v">19</div><div class="l">数据大类</div></div>
+    <div class="kpi"><div class="v">2195.07G</div><div class="l">已落盘总量</div></div>
+    <div class="kpi"><div class="v">1513 / 1535</div><div class="l">采集源（成功 / 总数）</div></div>
+    <div class="kpi"><div class="v">784G</div><div class="l">磁盘余量（护栏 300G）</div></div>
+  </div>
+    <div class="netwrap"><svg class="net" viewBox="0 0 1000 206" preserveAspectRatio="xMidYMid meet" role="img"><defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3a63"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M126 62 C200.0 36, 200.0 88, 274 62" fill="none" stroke="url(#edge)" stroke-width="2.2" opacity="0.9"/><path d="M326 62 C400.0 36, 400.0 88, 474 62" fill="none" stroke="url(#edge)" stroke-width="2.2" opacity="0.9"/><path d="M526 62 C600.0 36, 600.0 88, 674 62" fill="none" stroke="url(#edge)" stroke-width="2.2" opacity="0.9"/><path d="M726 62 C800.0 36, 800.0 88, 874 62" fill="none" stroke="url(#edge)" stroke-width="2.2" opacity="0.9"/><path d="M126 62 C300.0 10, 300.0 114, 474 62" fill="none" stroke="#33436d" stroke-width="1.2" opacity="0.35" stroke-dasharray="4 5"/><path d="M326 62 C500.0 10, 500.0 114, 674 62" fill="none" stroke="#33436d" stroke-width="1.2" opacity="0.35" stroke-dasharray="4 5"/><path d="M526 62 C700.0 10, 700.0 114, 874 62" fill="none" stroke="#33436d" stroke-width="1.2" opacity="0.35" stroke-dasharray="4 5"/><circle cx="100" cy="62" r="26" fill="#101731" stroke="#34d399" stroke-width="2.2" filter="url(#glow)"/><circle cx="100" cy="62" r="9" fill="#34d399" opacity="0.85"/><text x="100" y="114" text-anchor="middle" fill="#e8ecf8" font-size="15" font-weight="700">原始数据采集</text><text x="100" y="134" text-anchor="middle" fill="#93a0c0" font-size="11.5">1513/1535 源 · 2195.07G</text><text x="100" y="170" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="600">第17轮中</text><circle cx="300" cy="62" r="26" fill="#101731" stroke="#34d399" stroke-width="2.2" filter="url(#glow)"/><circle cx="300" cy="62" r="9" fill="#34d399" opacity="0.85"/><text x="300" y="114" text-anchor="middle" fill="#e8ecf8" font-size="15" font-weight="700">本地去重</text><text x="300" y="134" text-anchor="middle" fill="#93a0c0" font-size="11.5">69重复仓库 + 1422 片 | 测评集</text><text x="300" y="150" text-anchor="middle" fill="#93a0c0" font-size="11.5">剩余：1003.70GB</text><text x="300" y="170" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="600">已完成</text><circle cx="500" cy="62" r="26" fill="#101731" stroke="#f5b942" stroke-width="2.2" filter="url(#glow)"/><circle cx="500" cy="62" r="9" fill="#f5b942" opacity="0.85"/><text x="500" y="114" text-anchor="middle" fill="#e8ecf8" font-size="15" font-weight="700">平台清洗</text><text x="500" y="134" text-anchor="middle" fill="#93a0c0" font-size="11.5">第 1 批：219.22GB　| 第 2 批：36.10GB</text><text x="500" y="150" text-anchor="middle" fill="#93a0c0" font-size="11.5">第3批: 748.38GB</text><text x="500" y="170" text-anchor="middle" fill="#f5b942" font-size="11.5" font-weight="600">进行中</text><circle cx="700" cy="62" r="26" fill="#101731" stroke="#f5b942" stroke-width="2.2" filter="url(#glow)"/><circle cx="700" cy="62" r="9" fill="#f5b942" opacity="0.85"/><text x="700" y="114" text-anchor="middle" fill="#e8ecf8" font-size="15" font-weight="700">数据质检</text><text x="700" y="134" text-anchor="middle" fill="#93a0c0" font-size="11.5">10类 | 4 维度</text><text x="700" y="150" text-anchor="middle" fill="#93a0c0" font-size="11.5">&gt;=60 | 留存率 53.6%</text><text x="700" y="170" text-anchor="middle" fill="#f5b942" font-size="11.5" font-weight="600">进行中</text><circle cx="900" cy="62" r="26" fill="#101731" stroke="#f5b942" stroke-width="2.2" filter="url(#glow)"/><circle cx="900" cy="62" r="9" fill="#f5b942" opacity="0.85"/><text x="900" y="114" text-anchor="middle" fill="#e8ecf8" font-size="15" font-weight="700">数据标签</text><text x="900" y="134" text-anchor="middle" fill="#93a0c0" font-size="11.5">Stage1 | Stage2 | Stage3 | 测评</text><text x="900" y="170" text-anchor="middle" fill="#f5b942" font-size="11.5" font-weight="600">进行中</text></svg></div>
+    <section id="pretrain" class="sec"><div class="sec-head"><h2>预训练数据</h2><div class="sec-kpi"><b>2195.07G</b><span>1535 源 · 19 类</span></div></div><p class="sec-desc">全部 19 类语料：漏洞情报、补丁、标准、论文、书籍、源码与数据集</p><div class="grid"><div class="cat-card"><div class="cat-no">①</div><div class="cat-body"><h3>通用漏洞数据库</h3><div class="cat-meta"><span class="cat-size">12.55G</span><span class="cat-cnt">9 源</span></div><p>MITRE CVE List · NVD · KEV Catalog · CNVD …</p></div></div><div class="cat-card"><div class="cat-no">②</div><div class="cat-body"><h3>主流厂商安全公告</h3><div class="cat-meta"><span class="cat-size">0.35G</span><span class="cat-cnt">10 源</span></div><p>Microsoft Security Update Guide · Google Security Bulletins · Oracle CPU · Cisco PSIRT …</p></div></div><div class="cat-card"><div class="cat-no">③</div><div class="cat-body"><h3>补丁提交记录</h3><div class="cat-meta"><span class="cat-size">9.52G</span><span class="cat-cnt">10 源</span></div><p>Linux Kernel Git · Android Gerrit · Apple Open Source · OpenSSL Git …</p></div></div><div class="cat-card"><div class="cat-no">④</div><div class="cat-body"><h3>安全标准</h3><div class="cat-meta"><span class="cat-size">1.18G</span><span class="cat-cnt">19 源</span></div><p>ISO/IEC 27001:2022（knowledge only） · NIST CSF 2.0（knowledge only） · NIST SP 800-53 Rev. 5（knowledge only） · PCI DSS v4.0（knowledge only） …</p></div></div><div class="cat-card"><div class="cat-no">⑤</div><div class="cat-body"><h3>CTF与攻防社区</h3><div class="cat-meta"><span class="cat-size">8.00G</span><span class="cat-cnt">15 源</span></div><p>CTFtime（knowledge only） · Hack The Box (HTB)（knowledge only） · PortSwigger Web Security Academy（knowledge only） · Exploit Database (Exploit-DB)（knowledge only） …</p></div></div><div class="cat-card"><div class="cat-no">⑥</div><div class="cat-body"><h3>漏洞复现与漏洞利用</h3><div class="cat-meta"><span class="cat-size">1.19G</span><span class="cat-cnt">15 源</span></div><p>Exploit-DB · Packet Storm · CXSecurity · 0day.today …</p></div></div><div class="cat-card"><div class="cat-no">⑦</div><div class="cat-body"><h3>学术安全数据集</h3><div class="cat-meta"><span class="cat-size">1.67G</span><span class="cat-cnt">15 源</span></div><p>CyberSecEval 2 · VulEval · MalBench · TrajCoder …</p></div></div><div class="cat-card"><div class="cat-no">⑧</div><div class="cat-body"><h3>源代码与二进制</h3><div class="cat-meta"><span class="cat-size">0.00G</span><span class="cat-cnt">4 源</span></div><p>PyPI / npm / Maven Central / crates.io · Go / RubyGems / Packagist / NuGet / Pub.dev / CocoaPods · Docker Hub / Anitya / Software Heritage · Sonatype Nexus / JFrog Artifactory</p></div></div><div class="cat-card"><div class="cat-no">⑨</div><div class="cat-body"><h3>安全会议机构报告</h3><div class="cat-meta"><span class="cat-size">118.90G</span><span class="cat-cnt">14 源</span></div><p>S&amp;P (Oakland)（knowledge only） · USENIX Security（knowledge only） · CCS（knowledge only） · NDSS（knowledge only） …</p></div></div><div class="cat-card"><div class="cat-no">⑩</div><div class="cat-body"><h3>开源安全语料</h3><div class="cat-meta"><span class="cat-size">17.04G</span><span class="cat-cnt">15 源</span></div><p>precinct6/cybersecurity · cyber-security corpus · cybersecurity-qa-v2 · Cybersecurity-Dataset-Fenrir-v2.1 …</p></div></div><div class="cat-card"><div class="cat-no">⑪</div><div class="cat-body"><h3>开源网络安全CPT训练数据集</h3><div class="cat-meta"><span class="cat-size">269.01G</span><span class="cat-cnt">15 源</span></div><p>RedSage-CFW · RedSage-Seed · CVEfixes · DiverseVul …</p></div></div><div class="cat-card"><div class="cat-no">⑫</div><div class="cat-body"><h3>漏洞修复数据集</h3><div class="cat-meta"><span class="cat-size">16.20G</span><span class="cat-cnt">2 源</span></div><p>CVEfixes v1.0.8 · MoreFixes 2026-06-20</p></div></div><div class="cat-card"><div class="cat-no">⑬</div><div class="cat-body"><h3>合成漏洞轨迹数据</h3><div class="cat-meta"><span class="cat-size">36.10G</span><span class="cat-cnt">4 源</span></div><p>CVE_Patch · CVE_POC · POC_Trajectories · Patch_Trajectories</p></div></div><div class="cat-card"><div class="cat-no">⑭</div><div class="cat-body"><h3>安全数据集（原始数据）</h3><div class="cat-meta"><span class="cat-size">933.69G</span><span class="cat-cnt">120 源</span></div><p>TAPAS · ASSEMBLAGE-DEEPHISTORY · HiGraph · MH-1M …</p></div></div><div class="cat-card"><div class="cat-no">⑮</div><div class="cat-body"><h3>安全书籍</h3><div class="cat-meta"><span class="cat-size">93.07G</span><span class="cat-cnt">79 源</span></div><p>0x00ctrl/CyberSec-Books · 0xAbyssClub/2026-Book · 0xmekky/penetration-testing-books · 0xNexionX/infosec-library …</p></div></div><div class="cat-card"><div class="cat-no">⑯</div><div class="cat-body"><h3>安全源码</h3><div class="cat-meta"><span class="cat-size">146.08G</span><span class="cat-cnt">947 源</span></div><p>03927/NoImportz · 0sec-labs/0security · 0vercl0k/rp · 0vercl0k/wtf …</p></div></div><div class="cat-card"><div class="cat-no">⑰</div><div class="cat-body"><h3>黑客技术</h3><div class="cat-meta"><span class="cat-size">4.13G</span><span class="cat-cnt">12 源</span></div><p>修复过程/arvo-meta · 修复过程/vul4j · 动态行为/darpa-tc · 动态行为/LID-DS …</p></div></div><div class="cat-card"><div class="cat-no">⑱</div><div class="cat-body"><h3>AI安全</h3><div class="cat-meta"><span class="cat-size">0.77G</span><span class="cat-cnt">18 源</span></div><p>ai-safety-institute/AgentHarm · allenai/real-toxicity-prompts · deepset/prompt-injections · JailbreakBench/JBB-Behaviors …</p></div></div><div class="cat-card"><div class="cat-no">⑲</div><div class="cat-body"><h3>安全期刊</h3><div class="cat-meta"><span class="cat-size">525.62G</span><span class="cat-cnt">212 源</span></div><p>arXiv（cs.CR 以外分类的安全相关论文） · HAL · International Journal of Computer Applications · Lecture notes in computer science …</p></div></div></div></section><section id="sft" class="sec"><div class="sec-head"><h2>SFT数据</h2><div class="sec-kpi"><b>0.00G</b><span>0 源 · 0 类</span></div></div><p class="sec-desc">待补充：指令微调 / 对齐语料（后续由预训练语料清洗派生）</p><div class="empty">暂无专属数据，待后续清洗派生</div></section><section id="rl" class="sec"><div class="sec-head"><h2>RL数据</h2><div class="sec-kpi"><b>0.00G</b><span>0 源 · 0 类</span></div></div><p class="sec-desc">待补充：可验证任务与 Agent 轨迹（后续由漏洞复现与轨迹数据派生）</p><div class="empty">暂无专属数据，待后续清洗派生</div></section>
+  </main>
+</div>
+
+<footer>生成于 2026-11-26 17:09:35 · 数据根目录 /media/hongtao/T7/cyberllmdata</footer>
+
+<script>
+var LANG = localStorage.getItem("cyberdata_lang") || "zh";
+function applyLang() {
+  var en = LANG === "en";
+  document.documentElement.lang = en ? "en" : "zh-CN";
+  document.getElementById("langBtn").textContent = en ? "🌐 中文" : "🌐 EN";
+  var els = document.querySelectorAll("[data-en]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    if (!el.hasAttribute("data-zh")) el.setAttribute("data-zh", el.innerHTML);
+    el.innerHTML = en ? el.getAttribute("data-en") : el.getAttribute("data-zh");
+  }
+}
+function toggleLang() { LANG = LANG === "zh" ? "en" : "zh"; localStorage.setItem("cyberdata_lang", LANG); applyLang(); }
+applyLang();
+
+/* scrollspy：左侧高亮跟随滚动，默认停在第一项 */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav'));
+  if (!links.length) return;
+  function setActive(id) {
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === id); });
+  }
+  setActive(links[0].getAttribute('data-sec'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY + 130, cur = secs[0].id;
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    setActive(cur);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
