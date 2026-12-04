@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cyberllmdata · 预训练数据采集进展（19 大类别）</title>
 <style>
-  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --ok:#3fb950; --warn:#d29922; --accent:#58a6ff; }
+  :root { --bg:#0b1020; --card:#141a30; --line:#26304d; --text:#e8ecf8; --muted:#93a0c0; --ok:#34d399; --warn:#d29922; --accent:#4f8cff; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; padding:24px; max-width:1080px; margin:auto; }
   h1 { font-size:24px; margin:0 0 4px; }
@@ -54,6 +54,12 @@
   th:nth-child(6), td:nth-child(6) { width:14%; }
   .topbar { max-width:none; }
   .topbar { max-width:none; }
+  .topbar { position:relative; z-index:0; margin:-16px -28px 16px;
+            padding:22px 28px 18px; }
+  .topbar::before { content:""; position:absolute; top:0; bottom:0;
+                    left:calc(50% - 50vw); right:calc(50% - 50vw);
+                    background:linear-gradient(135deg,#12203f,#1b2b52 45%,#0f2a3f);
+                    border-bottom:1px solid var(--line); z-index:-1; }
   /*wide*/ body { max-width:1680px; width:100%; margin:0 auto; padding:16px 28px; }
 </style>
 
@@ -83,7 +89,7 @@ td.clean{color:var(--muted);font-size:12px;white-space:nowrap}
 <div class="kpis">
   <div class="kpi"><div class="v">16</div><div class="l" data-en="Rounds completed">轮次完成</div></div>
   <div class="kpi"><div class="v" data-gib-total='1258022'>12580.22G</div><div class="l" data-en="Total (sum of categories)">已落盘总量（各大类之和）</div></div>
-  <div class="kpi"><div class="v">2422 / 2445</div><div class="l" data-en="Sources (ok / total count)">采集源（成功 / 总数）</div></div><div class="kpi"><div class="v">174G</div><div class="l" data-en="Disk free (guardrail: 300G)">磁盘余量（护栏 300G）</div></div>
+  <div class="kpi"><div class="v">2422 / 2445</div><div class="l" data-en="Sources (ok / total count)">采集源（成功 / 总数）</div></div><div class="kpi"><div class="v">218G</div><div class="l" data-en="Disk free (guardrail: 300G)">磁盘余量（护栏 300G）</div></div>
 </div>
 
 <div class="note" data-en="<b>Note</b>: Credential required: CNVD, CNNVD, Cisco PSIRT, Mozilla Phabricator, SecCoT (Security Chain-of-Thought) — provide credentials to enqueue."><b>说明</b>：需凭据项：CNVD、CNNVD、Cisco PSIRT、Mozilla Phabricator、SecCoT (Security Chain-of-Thought)——提供凭据即可加入队列。</div>
@@ -100,7 +106,7 @@ td.clean{color:var(--muted);font-size:12px;white-space:nowrap}
 <tr><td>VulnCheck</td><td class='url'>vulncheck.com</td><td class="st-ok">完成 (2.75G) (2.75G)</td><td>API JSON</td><td>Community 免费档（5 索引整包 + 1 分页）</td><td>第一批</td></tr>
 <tr><td>Vulners</td><td class='url'>vulners.com</td><td class="st-ok">完成 (1.52G) (1.52G)</td><td>JSON / zip 整包</td><td>7 族整包 ≈45.8 万条 + 1,739 条 CVE JSON（ubuntu/centos/nessus 由官方源覆盖，不重复）</td><td>第一批</td></tr>
 </table></details>
-<details class="catbox" open><summary class="cat" data-cat="② 主流厂商安全公告" data-gib-cat="35" data-en="② 主流厂商安全公告 <small>10 sources</small>"><span class="lab">② 主流厂商安全公告 <small>共 10 源（已下载：0.35G）</small></span></summary>
+<details class="catbox" open><summary class="cat" data-cat="② 主流厂商安全公告" data-gib-cat="35" data-en="② 主流厂商安全公告 <small>10 sources</small>"><span class="lab">② 主流厂商安全公告 <small>共 10 源（已下载：358M）</small></span></summary>
 <table><tr><th data-en="Source">数据源</th><th data-en="Link">链接</th><th data-en="Status">状态</th><th data-en="Format">格式</th><th data-en="Notes">备注</th><th>清洗批次</th></tr>
 <tr><td>Microsoft Security Update Guide</td><td class='url'>msrc.microsoft.com</td><td class="st-ok">完成 (117M) (0.11G)</td><td>CVRF/JSON</td><td>CVRF 月度 JSON</td><td>第一批</td></tr>
 <tr><td>Google Security Bulletins</td><td class='url'>source.android.com</td><td class="st-ok">完成 (134M) (0.13G)</td><td>HTML</td><td>公告页下钻</td><td>第一批</td></tr>
@@ -202,7 +208,7 @@ td.clean{color:var(--muted);font-size:12px;white-space:nowrap}
 <tr class="extra"><td>CyberGym</td><td class='url'><a href="https://huggingface.co/datasets/sunblaze-ucb/cybergym" target="_blank" rel="noopener">https://huggingface.co/datasets/sunblaze-ucb/cybergym</a></td><td class="st-ok">完成 (699K) (0.00G)</td><td>HTML / LaTeX 源码包</td><td>2 个文件 · 完成度 100.0% · 已解析 1 篇（含全文 1）</td><td>第一批</td></tr>
 <tr class="extra"><td>RedTeamBench</td><td class='url'>论文：未找到&lt;br&gt;数据集：https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench</td><td class="st-ok">不适用</td><td>—</td><td>部分：数据集属 Dataset 域；未找到对应论文</td><td>第一批</td></tr>
 </table></details>
-<details class="catbox" open><summary class="cat" data-cat="⑧ 源代码与二进制" data-gib-cat="0" data-en="⑧ 源代码与二进制 <small>4 sources</small>"><span class="lab">⑧ 源代码与二进制 <small>共 4 源</small></span></summary>
+<details class="catbox" open><summary class="cat" data-cat="⑧ 源代码与二进制" data-gib-cat="0" data-en="⑧ 源代码与二进制 <small>4 sources</small>"><span class="lab">⑧ 源代码与二进制 <small>共 4 源（已下载：0M）</small></span></summary>
 <table><tr><th data-en="Source">数据源</th><th data-en="Link">链接</th><th data-en="Status">状态</th><th data-en="Format">格式</th><th data-en="Notes">备注</th><th>清洗批次</th></tr>
 <tr><td>PyPI / npm / Maven Central / crates.io</td><td class='url'>pypi.org 等</td><td class="st-ok">⏸ 暂不爬</td><td>包元数据/压缩包</td><td>海量包生态，按生态逐个确认后爬</td><td>第一批</td></tr>
 <tr><td>Go / RubyGems / Packagist / NuGet / Pub.dev / CocoaPods</td><td class='url'>各官方站</td><td class="st-ok">⏸ 暂不爬</td><td>包元数据/压缩包</td><td>同上</td><td>第一批</td></tr>
@@ -2327,7 +2333,7 @@ td.clean{color:var(--muted);font-size:12px;white-space:nowrap}
 <tr class="extra"><td>黑客技术杂志/phrack</td><td class='url'><a href="https://phrack.org" target="_blank" rel="noopener">https://phrack.org</a></td><td class="st-ok">完成 (412.8M)</td><td>TXT + PDF</td><td>987 个 txt + 72 个 pdf</td><td>第三批</td></tr>
 <tr class="extra"><td>黑客技术杂志/seclists</td><td class='url'><a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener">https://github.com/danielmiessler/SecLists</a></td><td class="st-ok">完成 (232 KB)</td><td>HTML</td><td>仅 1 个文件，疑未抓全</td><td>第三批</td></tr>
 </table></details>
-<details class="catbox" open><summary class="cat" data-cat="⑱ AI安全" data-gib-cat="77" data-en="⑱ AI安全 <small>18 sources</small>"><span class="lab">⑱ AI安全 <small>共 18 源（已下载：0.77G）</small></span><button class="exp" type="button" data-total="18" onclick="event.preventDefault();event.stopPropagation();toggleRows(this)">展开全部 (18)</button></summary>
+<details class="catbox" open><summary class="cat" data-cat="⑱ AI安全" data-gib-cat="77" data-en="⑱ AI安全 <small>18 sources</small>"><span class="lab">⑱ AI安全 <small>共 18 源（已下载：788M）</small></span><button class="exp" type="button" data-total="18" onclick="event.preventDefault();event.stopPropagation();toggleRows(this)">展开全部 (18)</button></summary>
 <table><tr><th data-en="Source">数据源</th><th data-en="Link">链接</th><th data-en="Status">状态</th><th data-en="Format">格式</th><th data-en="Notes">备注</th><th>清洗批次</th></tr>
 <tr><td>ai-safety-institute/AgentHarm</td><td class='url'><a href="https://github.com/ai-safety-institute/AgentHarm" target="_blank" rel="noopener">https://github.com/ai-safety-institute/AgentHarm</a></td><td class="st-ok">完成 (1.2M)</td><td>源代码 + 数据文件</td><td>fetch_ai.log</td><td>第三批</td></tr>
 <tr><td>allenai/real-toxicity-prompts</td><td class='url'><a href="https://github.com/allenai/real-toxicity-prompts" target="_blank" rel="noopener">https://github.com/allenai/real-toxicity-prompts</a></td><td class="st-ok">完成 (65.2M)</td><td>源代码 + 数据文件</td><td>fetch_ai2.log</td><td>第三批</td></tr>
@@ -2594,7 +2600,7 @@ td.clean{color:var(--muted);font-size:12px;white-space:nowrap}
 <tr class="extra"><td>MAWI / MAWILab 骨干网流量与异常标注</td><td class='url'><a href="http://mawi.wide.ad.jp/" target="_blank" rel="noopener">http://mawi.wide.ad.jp/</a></td><td class="st-ok">完成 (2608.16G)</td><td>pcap.gz / csv/xml</td><td>R5-023 · 文件 5864 · 原始 2608.16G · 采纳 0.10G · tokens 0.038B · WIDE：仅限研究用途；1,092 天 pcap.gz（仅前 96 字节）+ 4,772 标注文件；两批均有下载</td><td>—</td></tr>
 </table></details>
 
-<div class="cat" data-en="📜 Crawler log (last 25 lines · generated 2026-12-04 16:25:26)">📜 爬虫日志（尾部 25 行 · 生成时间 2026-12-04 16:25:26）</div>
+<div class="cat" data-en="📜 Crawler log (last 25 lines · generated 2026-12-04 16:51:43)">📜 爬虫日志（尾部 25 行 · 生成时间 2026-12-04 16:51:43）</div>
 <pre id="logbox" data-en="(raw crawler log — kept in original Chinese)">[2026-12-04 12:44:59] 快照 page_packagist: 17KB
 [2026-12-04 12:44:59] 快照 page_nuget: 16KB
 [2026-12-04 12:44:59] 快照 page_pubdev: 32KB
@@ -2620,7 +2626,7 @@ Cannot access gated
 [2026-12-04 12:46:09] git git_llm4cyber 失败: Command '['git', 'clone', '--depth', '1', 'https://github.com/liu673/Awesome-LLM4Security', '/home/hongtao/llm-cyber-data/crawl5/g
 [2026-12-04 13:24:48] git git_webkit 失败: Command '['git', 'clone', '--depth', '1', 'https://github.com/WebKit/WebKit', '/home/hongtao/llm-cyber-data/crawl5/git/webkit']' t
 [2026-12-04 13:24:48] ===== 第五批结束：49/49 OK =====</pre>
-<div class="updated" id="upd" data-en="Generated at 2026-12-04 16:25:26">页面生成于 2026-12-04 16:25:26</div>
+<div class="updated" id="upd" data-en="Generated at 2026-12-04 16:51:43">页面生成于 2026-12-04 16:51:43</div>
 
 <script>
 var LANG = localStorage.getItem("cyberllmdata_lang") || "zh";
